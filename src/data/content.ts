@@ -150,8 +150,7 @@ export const PROJECTS: Project[] = [
     summary:
       "The masthead, identity and editorial system for a travel and culture magazine: airy layouts for photography and a playful illustrated food section.",
     cover: 41,
-    coverPos: "0% 45%",
-    coverZoom: 1.8,
+    coverSrc: "/work/covers/twolander.jpg",
     pages: [38, 39, 40, 41],
   },
   {
