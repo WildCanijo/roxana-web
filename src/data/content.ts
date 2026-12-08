@@ -20,6 +20,8 @@ export type Project = {
   coverPos?: string;
   /** Zooms the cover in on coverPos (uses the large image so it stays sharp). */
   coverZoom?: number;
+  /** A separate cover photo that isn't one of the book pages. */
+  coverSrc?: string;
   pages: number[];
 };
 
@@ -52,7 +54,7 @@ export const PROJECTS: Project[] = [
     summary:
       "A family of identities for a residential development in Mérida. The master brand sits above three sub-brands, Serona, Borus and Ophidia, each with its own glyph, palette and voice, carried through print, merchandise and billboard campaigns.",
     cover: 17,
-    coverPos: "10% 40%",
+    coverSrc: "/work/covers/country-lakes.jpg",
     pages: [9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
   },
   {
@@ -64,7 +66,7 @@ export const PROJECTS: Project[] = [
     summary:
       "A heritage golf identity with a crocodile emblem, a script-and-serif wordmark and a deep green palette, applied to leather goods, apparel and club life.",
     cover: 21,
-    coverPos: "50% 50%",
+    coverSrc: "/work/covers/gran-lagarto.jpg",
     pages: [19, 20, 21, 22],
   },
   {
@@ -75,8 +77,8 @@ export const PROJECTS: Project[] = [
     roles: ["Logotype", "Brand identity", "Stationery"],
     summary:
       "A fluid, liquid-metal logotype for an art and interior design studio, paired with a warm, crafted image world and a quiet monospaced system for stationery, packaging and web.",
-    cover: 8,
-    coverPos: "50% 30%",
+    cover: 6,
+    coverPos: "50% 50%",
     pages: [6, 7, 8],
   },
   {
@@ -99,7 +101,7 @@ export const PROJECTS: Project[] = [
     roles: ["Brand identity", "Out of home", "Print"],
     summary:
       "A vibrating logotype and spirograph graphics for a light festival, applied to street posters, business cards and event credentials.",
-    cover: 3,
+    cover: 2,
     coverPos: "50% 50%",
     pages: [2, 3],
   },
@@ -112,7 +114,7 @@ export const PROJECTS: Project[] = [
     roles: ["Event identity", "Web"],
     summary:
       "The identity and website for a New Year's Eve dinner and multisensory experience at SFER IK Tulum. A sacred-geometry mark links earth, wind, fire and water to humanity: five elements, five senses.",
-    cover: 5,
+    cover: 4,
     coverPos: "50% 50%",
     pages: [4, 5],
   },
@@ -216,7 +218,7 @@ export const PROJECTS: Project[] = [
       "Conceptual fashion and brand shoots: fabric, water and raw architecture used to tell the story of each collection.",
     credits: ["Art direction: Roxana Fadanelli", "Photography: Santiago Baravalle"],
     cover: 44,
-    coverPos: "50% 40%",
+    coverSrc: "/work/covers/concepts.jpg",
     pages: [42, 43, 44],
   },
 ];

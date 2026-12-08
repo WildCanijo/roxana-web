@@ -274,7 +274,7 @@ function ProjectCard({ project, delay, onOpen }: { project: Project; delay: numb
       >
         <div className="relative aspect-[676/540] overflow-hidden rounded-[1.5rem] bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-black/[0.06]">
           <img
-            src={project.coverZoom ? lg(project.cover) : sm(project.cover)}
+            src={project.coverSrc ?? (project.coverZoom ? lg(project.cover) : sm(project.cover))}
             alt=""
             loading="lazy"
             style={{
