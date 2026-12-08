@@ -26,7 +26,7 @@ export function Hero({ onOpenProject }: { onOpenProject: (id: string) => void })
             className="hero-rise mt-[clamp(1.5rem,4vh,2.75rem)] text-balance text-[clamp(1.2rem,1.65vw,1.5rem)] font-medium tracking-[-0.01em]"
             style={{ animationDelay: "120ms" }}
           >
-            Art director, brand director &amp; UI–UX designer.
+            Art &amp; brand director, UI–UX designer.
             <span className="mt-1 block text-muted-foreground">Branding &amp; digital creative strategy.</span>
           </p>
         </div>
