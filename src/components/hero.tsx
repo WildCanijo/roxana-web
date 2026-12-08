@@ -26,7 +26,7 @@ export function Hero({ onOpenProject }: { onOpenProject: (id: string) => void })
             className="hero-rise mt-[clamp(1.5rem,4vh,2.75rem)] text-[clamp(1.2rem,1.65vw,1.5rem)] font-medium tracking-[-0.01em]"
             style={{ animationDelay: "120ms" }}
           >
-            Art director &amp; UI–UX designer based in Mexico.
+            Art director &amp; UI–UX designer.
           </p>
         </div>
 
