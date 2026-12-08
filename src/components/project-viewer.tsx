@@ -53,32 +53,44 @@ export function ProjectViewer({
       className="fixed inset-0 z-[60] bg-background text-foreground"
     >
       <div ref={scroller} className="h-full overflow-y-auto">
-        <div className="sticky top-0 z-10 flex items-center justify-between bg-background/80 px-4 py-4 backdrop-blur-xl md:px-8">
-          <span className="mono whitespace-pre">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-background/80 px-4 py-4 backdrop-blur-xl md:px-8">
+          <button
+            ref={closeBtn}
+            type="button"
+            onClick={onClose}
+            className="mono -ml-3 rounded-full px-3 py-2 uppercase transition hover:bg-muted"
+          >
+            ← Projects
+          </button>
+          <span className="mono hidden whitespace-pre md:inline">
             {`( _${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")} )`}
           </span>
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => onStep(-1)}
-              className="mono rounded-full px-4 py-2 uppercase transition hover:bg-muted"
+              aria-label="Previous project"
+              className="mono rounded-full px-3 py-2 uppercase transition hover:bg-muted md:px-4"
             >
-              ← Prev
+              ← <span className="hidden sm:inline">Prev</span>
             </button>
             <button
               type="button"
               onClick={() => onStep(1)}
-              className="mono rounded-full px-4 py-2 uppercase transition hover:bg-muted"
+              aria-label="Next project"
+              className="mono rounded-full px-3 py-2 uppercase transition hover:bg-muted md:px-4"
             >
-              Next →
+              <span className="hidden sm:inline">Next</span> →
             </button>
             <button
-              ref={closeBtn}
               type="button"
               onClick={onClose}
-              className="mono ml-2 rounded-full bg-foreground px-4 py-2 uppercase text-background transition hover:opacity-85"
+              aria-label="Close project"
+              className="ml-1 grid h-9 w-9 place-items-center rounded-full bg-foreground text-background transition hover:opacity-85"
             >
-              Close ✕
+              <svg viewBox="0 0 14 14" className="h-3.5 w-3.5" aria-hidden>
+                <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
             </button>
           </div>
         </div>
@@ -143,6 +155,9 @@ export function ProjectViewer({
             >
               <span className="mono uppercase">Next project</span>
               <span className="display transition group-hover:translate-x-2">→</span>
+            </button>
+            <button type="button" onClick={onClose} className="bar-link mono mt-6 uppercase">
+              ← Back to all projects
             </button>
           </div>
         </div>

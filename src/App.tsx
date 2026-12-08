@@ -17,26 +17,62 @@ const NAV = [
 const YEAR = String(new Date().getFullYear()).slice(-2);
 
 export default function App() {
-  const [openId, setOpenId] = React.useState<string | null>(null);
+  const [openId, setOpenId] = React.useState<string | null>(() => projectFromHash());
+  // True while the open project has its own history entry, so closing can step back.
+  const pushed = React.useRef(false);
+
+  // Keep the viewer in step with the address bar: the back button (or a
+  // swipe back on phones) closes it, and #project/<id> links open it.
+  React.useEffect(() => {
+    const onPop = () => {
+      const id = projectFromHash();
+      if (!id) pushed.current = false;
+      setOpenId((prev) => {
+        if (prev && !id) revealCard(prev);
+        return id;
+      });
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const open = React.useCallback((id: string) => {
+    window.history.pushState(null, "", `#project/${id}`);
+    pushed.current = true;
+    setOpenId(id);
+  }, []);
 
   const openIndex = openId ? PROJECTS.findIndex((p) => p.id === openId) : -1;
   const step = React.useCallback(
     (dir: 1 | -1) => {
       if (openIndex < 0) return;
-      setOpenId(PROJECTS[(openIndex + dir + PROJECTS.length) % PROJECTS.length].id);
+      const id = PROJECTS[(openIndex + dir + PROJECTS.length) % PROJECTS.length].id;
+      window.history.replaceState(null, "", `#project/${id}`);
+      setOpenId(id);
     },
     [openIndex],
   );
-  const close = React.useCallback(() => setOpenId(null), []);
+  const close = React.useCallback(() => {
+    if (pushed.current) {
+      window.history.back(); // popstate does the rest
+      return;
+    }
+    // Opened from a shared link: there is no page behind it to go back to.
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setOpenId((prev) => {
+      if (prev) revealCard(prev);
+      return null;
+    });
+  }, []);
 
   return (
     <>
       <Header />
       <div aria-hidden className="edge-blur edge-blur--bottom" />
       <main>
-        <Hero onOpenProject={setOpenId} />
+        <Hero onOpenProject={open} />
         <Statement />
-        <Work onOpen={setOpenId} />
+        <Work onOpen={open} />
         <Services />
         <About />
         <Experience />
@@ -55,6 +91,21 @@ export default function App() {
       )}
     </>
   );
+}
+
+function projectFromHash() {
+  const m = window.location.hash.match(/^#project\/(.+)$/);
+  return m && PROJECTS.some((p) => p.id === m[1]) ? m[1] : null;
+}
+
+/** After closing a project, bring its card into view if it's off screen. */
+function revealCard(id: string) {
+  requestAnimationFrame(() => {
+    const el = document.getElementById(`project-${id}`);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({ block: "center", behavior: "instant" });
+  });
 }
 
 /* ── shared bits ───────────────────────────────────────────────── */
@@ -267,6 +318,7 @@ function ProjectCard({ project, delay, onOpen }: { project: Project; delay: numb
   return (
     <Reveal as="li" delay={delay}>
       <button
+        id={`project-${project.id}`}
         type="button"
         onClick={onOpen}
         className="group block w-full text-left"
