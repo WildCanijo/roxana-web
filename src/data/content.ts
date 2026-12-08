@@ -41,8 +41,8 @@ export const PROJECTS: Project[] = [
       "Visual hierarchy built around the user's experience",
       "Visual storytelling in line with the Azulik universe",
     ],
-    cover: 30,
-    coverPos: "100% 50%",
+    cover: 32,
+    coverSrc: "/work/covers/azulik.jpg",
     pages: [29, 30, 31, 32],
   },
   {
